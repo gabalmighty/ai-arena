@@ -1,0 +1,12 @@
+.git
+.env*
+secrets
+**/secrets
+node_modules
+coverage
+dist
+build
+.nyc_output
+*.log
+.DS_Store
+results
