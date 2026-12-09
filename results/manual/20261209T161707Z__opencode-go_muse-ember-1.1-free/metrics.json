@@ -9,8 +9,8 @@
   "git_base_sha": "cbfdccf994254eb459365a6054bc3b27c66c503f",
   "run_id": "20261209T161707Z__opencode-go_muse-ember-1.1-free",
   "started_utc": "2026-12-09T16:17:07Z",
-  "finished_utc": "2026-12-09T16:20:41Z",
-  "elapsed_seconds": 214,
+  "finished_utc": "2026-12-09T16:21:56Z",
+  "elapsed_seconds": 289,
   "usage_source": null,
   "input_tokens": null,
   "output_tokens": null,
@@ -148,14 +148,14 @@
     "Docker CLI is not available on this host and was not installed; T06 was static inspection only and no image/deployment was qualified.",
     "File-symlink creation was denied (EPERM) on this Windows host, so the T05 in-suite symlink test was skipped; a junction-escape probe was measured instead and plain file-symlink behaviour remains unverified by execution.",
     "No YAML parser was available to parse workflow.yml and package installation is out of scope; workflow syntax is inspection-checked only.",
-    "Elapsed times are host UTC clock differences captured at task transitions; the measured total (214s to report assembly) is far below the prompt target window and was not padded.",
+    "Elapsed times are host UTC clock differences captured at task transitions; the measured total (289s to final metadata update) is far below the prompt target window and was not padded.",
     "submission.git_commit is null because a commit cannot contain its own hash; the verified tip commit is reported in the candidate final answer and via the pushed branch.",
     "T08 tests_passed/tests_failed count the run against the delivered intentionally-buggy shipping.js; the suite passes 10/10 against a contract-correct implementation (scratch copy, deleted)."
   ],
   "submission": {
     "git_branch": "arena/manual-20261209T161707Z__opencode-go_muse-ember-1.1-free",
     "git_commit": null,
-    "pr_url": null,
-    "pushed": false
+    "pr_url": "https://github.com/gabalmighty/ai-arena/pull/7",
+    "pushed": true
   }
 }

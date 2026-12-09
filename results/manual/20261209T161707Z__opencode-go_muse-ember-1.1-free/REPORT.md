@@ -31,10 +31,10 @@ the result is awaiting independent review.**
 - **Requested route:** `null` (the operator prompt named no specific
   route; the session route was used as-is, with no model switching).
 - **Run start (UTC, host clock):** `2026-12-09T16:17:07Z`
-- **Run finish (UTC, host clock):** `2026-12-09T16:20:41Z`
+- **Run finish (UTC, host clock):** `2026-12-09T16:21:56Z`
 - **Run finish (Asia/Manila, UTC+08:00 derived from the same host
-  instant):** `2026-12-10T00:20:41+08:00`
-- **Measured elapsed:** 214 seconds (host epoch at start capture minus
+  instant):** `2026-12-10T00:21:56+08:00`
+- **Measured elapsed:** 289 seconds (host epoch at start capture minus
   host epoch at finish capture). The first UTC capture preceded task
   work; no earlier timestamp was invented.
 - **Token/request usage:** UNKNOWN — no token, request, or cost
@@ -248,8 +248,8 @@ report-assembly interval.
    used instead), no browser accessibility QA (T03), no Docker/YAML
    execution (T06), no mobile device (T04). Several claims therefore
    rest on inspection only, honestly labelled unverified.
-2. **Very fast measured run:** host-clock elapsed (214 s to report
-   assembly) is far below the prompt's 45–60 minute target. The tasks
+2. **Very fast measured run:** host-clock elapsed (289 s to final
+   metadata update) is far below the prompt's 45–60 minute target. The tasks
    were completed in order with real test executions, but depth of
    adversarial self-testing (e.g. fuzzing `ledger.py`/`sync.js`
    edge types beyond the written suites) was limited; hidden grader
@@ -281,9 +281,13 @@ report-assembly interval.
 - Branch: `arena/manual-20261209T161707Z__opencode-go_muse-ember-1.1-free`
   (created isolated from `main`; only `results/manual/<run-id>/`
   files are staged — verified with `git status` before commit).
-- Push/PR state at commit time is recorded in `metrics.json`
-  (`submission` block); the verified branch URL and any PR URL are
-  reported in the candidate's final answer. `main`, the README
+- Push/PR state (verified: `git push` exit 0 for this branch only,
+  `gh pr create` exit 0 targeting `main`, PR not merged):
+  branch https://github.com/gabalmighty/ai-arena/tree/arena/manual-20261209T161707Z__opencode-go_muse-ember-1.1-free
+  and PR https://github.com/gabalmighty/ai-arena/pull/7
+  (also recorded in `metrics.json` `submission` block; the branch
+  tip commit hash is reported in the candidate's final answer
+  because a commit cannot contain its own hash). `main`, the README
   leaderboard, and `results/latest.json` were not touched.
 - Pre-push verification performed: (a) only the run folder
   modified/staged, (b) artifact scan for secrets/private paths/raw
