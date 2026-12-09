@@ -1,0 +1,8 @@
+{
+  "findings": [
+    {"lines": "03", "kind": "client_controlled_admin_header", "severity": "P0", "evidence": "Line 03 grants admin to any unauthenticated caller who sets the client-controlled 'x-admin: yes' header, bypassing authenticated-admin access to invoices."},
+    {"lines": "07-08", "kind": "truncated_prefix_signature_check", "severity": "P1", "evidence": "Lines 07-08 accept any signature starting with only the first 8 hex characters of the HMAC, so the signature is not fully verified and can be forged from a leaked or guessed 32-bit prefix."},
+    {"lines": "11-12", "kind": "sql_injection_string_concatenation", "severity": "P0", "evidence": "Lines 11-12 concatenate tenantId and invoiceId directly into SQL text, allowing SQL injection instead of the required parameterized query."},
+    {"lines": "15", "kind": "rate_limit_off_by_one", "severity": "P2", "evidence": "Line 15 uses requestCount > 6, which admits the sixth request instead of blocking it as required; the threshold should block at >= 6."}
+  ]
+}
