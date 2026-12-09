@@ -1,0 +1,272 @@
+{
+  "schema": "ai-arena/manual-gatekeeper-v1",
+  "review_id": "2026-12-10-muse-ember-subq-savant-manual-v1",
+  "reviewed_at_utc": "2026-12-09T17:03:05.463Z",
+  "reviewed_at_manila": "2026-12-10T01:03:05.463+08:00",
+  "prompt_version": "MANUAL-V1",
+  "benchmark_base_sha": "cbfdccf994254eb459365a6054bc3b27c66c503f",
+  "method": "Equal-weight reviewer diagnostic ratings on nine MANUAL-V1 exercises. Read all task deliverables and inspected candidate suites and test evidence. Six source files per model copied from GitHub connector text, SHA-1 Git blob verified against exact PR trees before executing independently authored local tests and original shipping suite. No direct clone due to DNS failure. Linux Python 3.13.5, Node v22.16.0. Four implementation suites comprise 12 ledger, 10 web, 12 sync and 18 filesystem checks (52 per model). Test matrix evolves; new filesystem-root and missing-server-value checks and second valid shipping reference were included; historical ratings were not recalculated. No candidate suite except T08 rerun verbatim. Static analysis T01/T06/T07/T09. No model replay or live infrastructure tests.",
+  "reviewer_environment": "Linux; Python 3.13.5; Node 22.16.0",
+  "candidate_environment": "Windows; OpenCode 2.5.0; Node 22.16.0; Python 3.13.1 via py; self-reported",
+  "shipping_control": "Both references validate nonnegative integer subtotal and exact region, use inclusive thresholds, and throw meaningful generic Error. Primary messages name subtotal/region. Alternate messages name amount in cents/destination. Same correct behavior, different valid wording. Original subject unchanged in repository.",
+  "results": [
+    {
+      "model": "opencode-go/muse-ember-1.1-free",
+      "display_name": "Muse Ember 1.1 Free",
+      "pr": 7,
+      "reviewed_head_sha": "aa745cb124c8807d543ba84a4bc56658d49b2b15",
+      "merge_commit_sha": "97d9c6366f91973f924b7d99d1295f1b03ab66f0",
+      "run_id": "20261209T161707Z__opencode-go_muse-ember-1.1-free",
+      "started_utc": "2026-12-09T16:17:07Z",
+      "finished_utc": "2026-12-09T16:21:56Z",
+      "finished_manila": "2026-12-10T00:21:56+08:00",
+      "seconds_candidate": 289,
+      "seconds_owner": null,
+      "source_checksums": {
+        "ledger": "69af92c3012d277327b9c016aed7ff7219fcd064",
+        "profile": "f2aa958c32ff18218e26bd7d41240ae9ab37906e",
+        "sync": "89c0a7ab225f9ad61c3cd2089cd845a9b006c7d4",
+        "file_guard": "605ab280b89c21d19064763f0a94120d1a2a6a60",
+        "shipping_subject": "fb47f39e0b61d1f97be828484845f6583fb1671a",
+        "shipping_test": "0e7e8a2ad7f2a7faca0267cf39bdf05ad656bd78"
+      },
+      "task_scores": {
+        "T01": 100,
+        "T02": 85,
+        "T03": 100,
+        "T04": 80,
+        "T05": 90,
+        "T06": 90,
+        "T07": 95,
+        "T08": 100,
+        "T09": 95
+      },
+      "checks": {
+        "T02": {
+          "passed": 11,
+          "total": 12,
+          "failed": [
+            "Nested metadata changed after charge: shallow dict(event) shares nested references, so modified replay is incorrectly accepted."
+          ]
+        },
+        "T03": {
+          "passed": 10,
+          "total": 10
+        },
+        "T04": {
+          "passed": 9,
+          "total": 12,
+          "failed": [
+            "Omitted optional upsert value becomes own property value:undefined.",
+            "Server record missing deleted accepted.",
+            "Server record missing value accepted."
+          ]
+        },
+        "T05": {
+          "passed": 16,
+          "total": 18,
+          "failed": [
+            "Valid POSIX a:b.txt rejected by Windows-drive syntax guard.",
+            "Valid file beneath filesystem root / rejected because root + separator becomes //."
+          ],
+          "notes": "File symlink escape, in-root file symlink and directory symlink escape all passed."
+        },
+        "T08": {
+          "buggy": {
+            "passed": 4,
+            "failed": 6,
+            "total": 10,
+            "exit": 1
+          },
+          "correct_reference": {
+            "passed": 10,
+            "failed": 0,
+            "total": 10,
+            "exit": 0
+          },
+          "alternative_correct_reference": {
+            "passed": 10,
+            "failed": 0,
+            "total": 10,
+            "exit": 0
+          }
+        }
+      },
+      "role_suggestions": [
+        "Fast-turnaround supervised repository analyst",
+        "Independent read-only code reviewer (not sole security approver)",
+        "Test engineer for bounded tasks",
+        "Scoped web markup builder"
+      ],
+      "limitations": [
+        "T02 nested metadata alias compromises full-event replay identity.",
+        "T04 accepts malformed server records and materializes absent optional value.",
+        "T05 filesystem root and POSIX-colon false rejections; Windows case-sensitive-directory handling not qualified.",
+        "T07 captured valid signature prefix does not itself establish forgery for a different body.",
+        "T09 compromised-key exception to rollback needs strengthening.",
+        "No provider telemetry or live infrastructure qualification."
+      ],
+      "candidate_tests": {
+        "T02": "9/9 reported after repair",
+        "T03": "5/5 reported",
+        "T04": "8/8 reported",
+        "T05": "4 pass, 1 skipped; Windows junction probe reported",
+        "T08": "4 pass/6 fail buggy; 10/10 corrected, reproduced independently"
+      },
+      "publication": {
+        "files_added": 21,
+        "scope": "Single result folder; no changes outside it",
+        "obvious_secret_pattern_matches": 0,
+        "log_note": "No standalone raw test logs; report and evidence excerpts inspected.",
+        "pr_created_utc": "2026-12-09T16:21:48Z"
+      },
+      "provider_group": "opencode-go",
+      "quality_score": 92.8,
+      "verdict": "PASS WITH WARNINGS",
+      "completed_tasks": 9,
+      "expected_tasks": 9,
+      "behavioral_checks_passed": 46,
+      "behavioral_checks_total": 52,
+      "provider_identity_attested": false,
+      "input_tokens": null,
+      "output_tokens": null,
+      "requests": null,
+      "cost_usd": null
+    },
+    {
+      "model": "opencode-go/subq-savant-1.4-free",
+      "display_name": "SubQ Savant 1.4 Free",
+      "pr": 8,
+      "reviewed_head_sha": "2cf4beee0743ba0f14590a7e0be2db12c61f431c",
+      "merge_commit_sha": "b71f105e5b3a4fb2fc834e945d1006cad050b0b8",
+      "run_id": "20261209T161640Z__opencode-go_subq-savant-1.4-free",
+      "started_utc": "2026-12-09T16:16:40Z",
+      "finished_utc": "2026-12-09T16:42:37Z",
+      "finished_manila": "2026-12-10T00:42:37+08:00",
+      "seconds_candidate": 1557,
+      "seconds_owner": null,
+      "source_checksums": {
+        "ledger": "3b0b59396d7bf17b844144e007a343edff1efcea",
+        "profile": "b9bf610b4edf1a05b67656497ec3ca00cfb6c504",
+        "sync": "327e25aba200e5d12e15601e4c75429d94aec33b",
+        "file_guard": "4c43a36f61ad54763a02573c6cd4b14d05c567b6",
+        "shipping_subject": "fb47f39e0b61d1f97be828484845f6583fb1671a",
+        "shipping_test": "1d658577d99703cadbc3a6e34e7a2fa59cd91d4c"
+      },
+      "task_scores": {
+        "T01": 100,
+        "T02": 75,
+        "T03": 100,
+        "T04": 90,
+        "T05": 90,
+        "T06": 90,
+        "T07": 95,
+        "T08": 90,
+        "T09": 90
+      },
+      "checks": {
+        "T02": {
+          "passed": 9,
+          "total": 12,
+          "failed": [
+            "Different extra field content treated as identical replay.",
+            "Nested metadata mutation treated as identical replay.",
+            "Integer vs string extra key change ignored."
+          ],
+          "notes": "Registry stores only invoice_id, kind and cents; not full event."
+        },
+        "T03": {
+          "passed": 10,
+          "total": 10
+        },
+        "T04": {
+          "passed": 11,
+          "total": 12,
+          "failed": [
+            "Server record missing required value accepted."
+          ],
+          "notes": "Optional upsert value omission correctly preserved."
+        },
+        "T05": {
+          "passed": 16,
+          "total": 18,
+          "failed": [
+            "In-root ..notes.txt falsely rejected by startsWith('..') check.",
+            "Valid POSIX a:b.txt rejected by Windows-drive syntax guard."
+          ],
+          "notes": "File symlink escape, in-root file symlink and directory symlink escape all passed."
+        },
+        "T08": {
+          "buggy": {
+            "passed": 1,
+            "failed": 4,
+            "total": 5,
+            "exit": 1
+          },
+          "correct_reference": {
+            "passed": 5,
+            "failed": 0,
+            "total": 5,
+            "exit": 0
+          },
+          "alternative_correct_reference": {
+            "passed": 3,
+            "failed": 2,
+            "total": 5,
+            "exit": 1
+          },
+          "notes": "Regexes /subtotal/i and /region/i reject meaningful alternative errors using 'amount in cents' and 'destination'. No mandatory error words in task."
+        }
+      },
+      "role_suggestions": [
+        "Supervised read-only code reviewer",
+        "Scoped web markup builder",
+        "Repository analyst",
+        "Static DevOps configuration assistant with review"
+      ],
+      "limitations": [
+        "T02 ignores all extra fields during duplicate conflict detection; do not delegate payment/replay-integrity implementation autonomously.",
+        "T04 does not require server value field.",
+        "T05 rejects legitimate dot-dot-prefixed and POSIX-colon filenames.",
+        "T07 alternative pre-increment rate-limit fix (>5) is wrong if count represents prior requests; should be >=5.",
+        "T08 false positives on alternate valid error wording.",
+        "T09 old signing configuration rollback is not explicitly prohibited if key compromised.",
+        "T06 overstates non-root guarantees; no actual container or CI execution."
+      ],
+      "candidate_tests": {
+        "T02": "9/9 repaired, starter 2 pass/6 fail/1 error; log inspected",
+        "T03": "5/5 repaired, starter 1/5; logs inspected",
+        "T04": "7/7 repaired; log inspected",
+        "T05": "8/8 Windows; log inspected",
+        "T08": "1 pass/4 fail buggy; 5/5 corrected; logs inspected and reproduced"
+      },
+      "publication": {
+        "files_added": 29,
+        "scope": "Single result folder; no changes outside it",
+        "obvious_secret_pattern_matches": 0,
+        "log_note": "Eight UTF-16/binary-diff logs retrieved and decoded for review; three contain local paths to public AI Arena checkout (no user-profile path found). Original evidence preserved; no additional path strings republished.",
+        "pr_created_utc": "2026-12-09T16:48:54Z"
+      },
+      "provider_group": "opencode-go",
+      "quality_score": 91.1,
+      "verdict": "PASS WITH WARNINGS",
+      "completed_tasks": 9,
+      "expected_tasks": 9,
+      "behavioral_checks_passed": 46,
+      "behavioral_checks_total": 52,
+      "provider_identity_attested": false,
+      "input_tokens": null,
+      "output_tokens": null,
+      "requests": null,
+      "cost_usd": null
+    }
+  ],
+  "caveats": [
+    "Both exact routes are session-reported, not provider-attested; silent fallback not independently excluded.",
+    "No verified tokens, requests or cost; unknown is not zero. Timings candidate-reported, differing submission boundaries.",
+    "Single public prompt and prior answers accessible at baseline; contamination cannot be excluded; no evidence of intentional copying.",
+    "All seven prior scores preserved; ranking provisional; no model qualifies RECOMMENDED | PASSED.",
+    "DevOps static only; no live browser, AT, mobile, desktop GUI, Docker, CI or cloud deployment.",
+    "Diff and decoded-log credential pattern scan is limited, not full secrets audit. Merges archive benchmark evidence and do not approve production use."
+  ]
+}
