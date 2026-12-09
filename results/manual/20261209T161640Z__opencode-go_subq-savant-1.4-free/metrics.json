@@ -154,7 +154,7 @@
   "submission": {
     "git_branch": "arena/manual-20261209T161640Z__opencode-go_subq-savant-1.4-free",
     "git_commit": null,
-    "pr_url": null,
-    "pushed": false
+    "pr_url": "https://github.com/gabalmighty/ai-arena/pull/8",
+    "pushed": true
   }
 }
