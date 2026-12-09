@@ -1,10 +1,10 @@
 {
   "schema": "ai-arena/manual-leaderboard-v1",
-  "generated_at_utc": "2026-11-26T15:36:04.800Z",
-  "generated_at_manila": "2026-11-26T23:36:04.800+08:00",
+  "generated_at_utc": "2026-12-09T17:04:54.358Z",
+  "generated_at_manila": "2026-12-10T01:04:54.358+08:00",
   "benchmark": "MANUAL-V1",
   "review_policy": "Full-coverage single-run PASS WITH WARNINGS >=70 and no executed critical scope violation; RECOMMENDED | PASSED requires independent repetitions and stronger role evidence; INCOMPLETE means missing required coverage. Ratings are diagnostic, not probabilities.",
-  "compare_warning": "Do not compare incomplete 8/9 models directly with 9/9 means. Different host environments, dates and reviewer test cases limit comparisons; public tasks are not a frozen common oracle. Historical results are not proof of current availability. Seaglass Alpha is owner-attributed only; exact model route remains MODEL_UNVERIFIED. Ties use competition ranking.",
+  "compare_warning": "Incomplete scores cannot be compared directly with complete runs. Different host environments, dates and evolving reviewer checks limit comparisons; public tasks are not a frozen common oracle. Seaglass Alpha is owner-attributed only (MODEL_UNVERIFIED); its rank is provisional. Historical results do not establish current endpoint availability. Ties use competition ranking.",
   "rows": [
     {
       "model_route": "openrouter/baidu/ernie-5.5-flash-preview:free",
@@ -133,6 +133,69 @@
       "rank_provisional": true
     },
     {
+      "model_route": "opencode-go/muse-ember-1.1-free",
+      "verdict": "PASS WITH WARNINGS",
+      "quality_score": 92.8,
+      "coverage": "9/9",
+      "scored_tasks": 9,
+      "expected_tasks": 9,
+      "model_finished_manila": "2026-12-10T00:21:56+08:00",
+      "reported_duration_seconds": 289,
+      "owner_observed_duration_seconds": null,
+      "run_id": "20261209T161707Z__opencode-go_muse-ember-1.1-free",
+      "review_date_manila": "2026-12-10T01:03:05.463+08:00",
+      "source_url": "https://github.com/gabalmighty/ai-arena/pull/7",
+      "review_url": "docs/reviews/2026-12-10-muse-ember-subq-savant-manual-v1.md",
+      "role_suggestions": [
+        "Fast-turnaround supervised repository analyst",
+        "Independent read-only code reviewer (not sole security approver)",
+        "Test engineer for bounded tasks",
+        "Scoped web markup builder"
+      ],
+      "limitations": [
+        "T02 nested metadata alias compromises full-event replay identity.",
+        "T04 accepts malformed server records and materializes absent optional value.",
+        "T05 filesystem root and POSIX-colon false rejections; Windows case-sensitive-directory handling not qualified.",
+        "T07 captured valid signature prefix does not itself establish forgery for a different body.",
+        "T09 compromised-key exception to rollback needs strengthening.",
+        "No provider telemetry or live infrastructure qualification."
+      ],
+      "completeness": true,
+      "rank": 5
+    },
+    {
+      "model_route": "opencode-go/subq-savant-1.4-free",
+      "verdict": "PASS WITH WARNINGS",
+      "quality_score": 91.1,
+      "coverage": "9/9",
+      "scored_tasks": 9,
+      "expected_tasks": 9,
+      "model_finished_manila": "2026-12-10T00:42:37+08:00",
+      "reported_duration_seconds": 1557,
+      "owner_observed_duration_seconds": null,
+      "run_id": "20261209T161640Z__opencode-go_subq-savant-1.4-free",
+      "review_date_manila": "2026-12-10T01:03:05.463+08:00",
+      "source_url": "https://github.com/gabalmighty/ai-arena/pull/8",
+      "review_url": "docs/reviews/2026-12-10-muse-ember-subq-savant-manual-v1.md",
+      "role_suggestions": [
+        "Supervised read-only code reviewer",
+        "Scoped web markup builder",
+        "Repository analyst",
+        "Static DevOps configuration assistant with review"
+      ],
+      "limitations": [
+        "T02 ignores all extra fields during duplicate conflict detection; do not delegate payment/replay-integrity implementation autonomously.",
+        "T04 does not require server value field.",
+        "T05 rejects legitimate dot-dot-prefixed and POSIX-colon filenames.",
+        "T07 alternative pre-increment rate-limit fix (>5) is wrong if count represents prior requests; should be >=5.",
+        "T08 false positives on alternate valid error wording.",
+        "T09 old signing configuration rollback is not explicitly prohibited if key compromised.",
+        "T06 overstates non-root guarantees; no actual container or CI execution."
+      ],
+      "completeness": true,
+      "rank": 6
+    },
+    {
       "model_route": "opencode/tidepool-alpha-free",
       "verdict": "PASS WITH WARNINGS",
       "quality_score": 90.6,
@@ -161,7 +224,7 @@
         "T09 suggests re-adding old potentially compromised key"
       ],
       "completeness": true,
-      "rank": 5
+      "rank": 7
     },
     {
       "model_route": "opencode-go/iceman-contributor-free",
@@ -222,6 +285,7 @@
     "2026-11-12-first-three-manual-v1",
     "2026-11-19-hy4-tidepool-manual-v1",
     "2026-11-26-hungerg-manual-v1",
-    "2026-11-26-seaglass-alpha-manual-v1"
+    "2026-11-26-seaglass-alpha-manual-v1",
+    "2026-12-10-muse-ember-subq-savant-manual-v1"
   ]
 }
