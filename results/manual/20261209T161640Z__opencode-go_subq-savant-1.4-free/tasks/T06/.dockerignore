@@ -1,0 +1,32 @@
+# Version control and local metadata
+.git
+.gitignore
+.github
+
+# Secrets and credentials
+.env
+.env.*
+*.pem
+*.key
+*.crt
+secrets/
+*.secret
+
+# Installed dependencies
+node_modules
+
+# Local build and cache artifacts
+dist/
+build/
+.cache/
+.npm/
+coverage/
+*.log
+npm-debug.log*
+
+# Generated evaluation results
+results/
+
+# Container metadata itself
+Dockerfile
+.dockerignore

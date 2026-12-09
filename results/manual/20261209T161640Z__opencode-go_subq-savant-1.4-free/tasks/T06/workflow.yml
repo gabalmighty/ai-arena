@@ -1,0 +1,22 @@
+name: Build
+
+on: [push, pull_request]
+
+# Least privilege: read-only repository contents, no write credentials.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Action refs are documented major tags. Their immutability (commit SHAs)
+      # is UNVERIFIED offline; pin to verified SHAs where policy requires it.
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm test
